@@ -28,11 +28,6 @@
 ## Summary
 *Personal portfolio website that highlights all my education and experience related to software engineering.*  
 
-## Usage
-  - Live Website : https://jessebalves.com
-  - Home page contains professional summary, work experience, and education.
-  - Projects page includes all of my personal projects with links to their respective Github repositories, which details which technologies were used.
-
 ## Features
   - Navigation Bar : Redirects users to the main home page of the website, a projects page containing information on all my personal projects, as well as my direct links to my GitHub and LinkedIn profiles.
 
@@ -52,7 +47,9 @@
 ## What I Learned
 
 ## Usage
-*Guide on how to use the project, include example commands or scripts.*
+  - Live Website : https://jessebalves.com
+  - Home page contains professional summary, work experience, and education.
+  - Projects page includes all of my personal projects with links to their respective Github repositories, which details which technologies were used.
 
 ## Code Examples
 *Show small, but significant snippets of code from your project.*

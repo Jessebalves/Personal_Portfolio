@@ -26,7 +26,7 @@
 
 
 ## Summary
-*Personal portfolio website that highlights all my education and experience related to software engineering.*  
+*Personal portfolio website that highlights all of my experience related to software engineering.*  
 
 ## Features
   - Navigation Bar : Redirects users to the main home page of the website, a projects page containing information on all my personal projects, as well as my direct links to my GitHub and LinkedIn profiles.
@@ -42,6 +42,7 @@
 - NGINX
 - DigitalOcean
 - Cloudflare
+- Linux
 
 
 ## What I Learned

@@ -45,6 +45,9 @@
 
 
 ## What I Learned
+  - Server configuration and deployment
+  - Assigning Domain Names to IP Addresses
+  - SSL and TLS Protocol
 
 ## Usage
   - Live Website : https://jessebalves.com

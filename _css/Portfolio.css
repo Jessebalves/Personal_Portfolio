@@ -385,6 +385,22 @@ footer{
     color: var(--muted);
 }
 
+footer a{
+    text-decoration: none;
+}
+
+.social_container{
+    display:flexbox;
+    justify-content: center;
+    align-items:center;
+}
+
+.social_image{
+    border:none;
+    height:20px;
+    width:40px;
+}
+
 /* ---------- Legacy rules ----------
    Not used by Portfolio.html or Projects.html. Kept in case
    another page on the site still uses them. */

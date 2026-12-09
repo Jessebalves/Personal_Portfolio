@@ -1,25 +1,32 @@
+/* =========================================================
+   Jessebalves.com - Portfolio styles (modernized)
+   NOTE: The "Navigation Bar CSS" block below is unchanged
+   from the original file. All new rules are scoped to
+   .hero, main and footer so they never reach the navbar.
+   ========================================================= */
+
+/* ---------- Design tokens ---------- */
+:root{
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #1d2330;
+    --muted: #5a6476;
+    --border: #e3e7ee;
+    --accent: #050916;
+    --accent-dark: #1f44c4;
+    --accent-soft: #eef2ff;
+    --radius: 16px;
+    --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 16px rgba(16, 24, 40, 0.06);
+    --shadow-hover: 0 2px 4px rgba(16, 24, 40, 0.06), 0 12px 28px rgba(16, 24, 40, 0.10);
+}
+
+/* Body: only the background changes. Default margin is kept
+   because the navbar's negative margin depends on it. */
 body{
-    background-color: rgba(233, 226, 226, 0.801);
+    background-color: var(--bg);
 }
 
-h3{
-    font-family: "Roboto";
-}
-
-/* CLASSES MANIPULATED BY CSS */
-/* CSS section for white boxes used on Portfolio.html and Projects.html */
-.main_box{
-    background-color: white;
-    width: 50%;
-    padding-left: 10px;
-    padding-right: 10px;
-    padding-bottom: 30px;
-    margin:auto; 
-    border:3px solid black;
-    display:flex-box;
-}
-
-/* Navigation Bar CSS */
+/* ---------- Navigation Bar CSS (UNCHANGED) ---------- */
 .navbar ul{
     list-style-type:none;
     display: flex;
@@ -46,7 +53,7 @@ h3{
 
 /* When hovering over the navigation bar */
 .navbar a:hover{
-    background-color:hsl(0, 0%, 10%); 
+    background-color:hsl(0, 0%, 10%);
 }
 
 .navbar li{
@@ -54,68 +61,347 @@ h3{
     width: 100%;
 
 }
+/* ---------- End of unchanged navbar CSS ---------- */
 
 
-/* IDS MANIPULATED BY CSS */
-/* ID associated with image of myself */
-#logo{
-    border-radius: 50%;
-    width: 40%;
-    height: 400%;
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
-    width: 99%;
+/* ---------- Typography (scoped, not on body) ---------- */
+.hero,
+main,
+footer{
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
 }
 
-#Greeting,h4{
-    display: block;
+.hero *,
+main *,
+footer *{
+    box-sizing: border-box;
+}
+
+/* ---------- Hero (top of each page) ---------- */
+.hero{
     text-align: center;
-    font-size: 2em;
-    font-style: bold;
-    font-family: "Roboto";
+    padding: 64px 20px 40px;
 }
 
-/* ID associated with the black box behind the image of me */
+.hero_small{
+    padding: 56px 20px 32px;
+}
+
+/* Ring behind the profile photo */
 #box1{
-    background-color: black;
-    box-shadow: 5px 3px 3px black;
-    margin-left: auto;
-    margin-right: auto;
-    width: 23%;
-    height: 40%;
-    border-radius: 100%;
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 24px;
+    padding: 5px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #7c4dff);
+    box-shadow: 0 10px 30px rgba(47, 91, 234, 0.25);
 }
 
-/* GitHub Icon Image */
-#GitHub_Icon{
+/* Profile photo */
+#logo{
     display: block;
-    margin-left: auto;
-    margin-right: auto;
-    max-width: 3em;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #ffffff;
+    background: #ffffff;
+}
+
+.hero_eyebrow{
+    margin: 0 0 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+#Greeting,
+.page_title{
+    margin: 0;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+}
+
+.hero_role{
+    margin: 12px 0 28px;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+.hero_actions{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+/* ---------- Buttons ---------- */
+.btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn_primary{
+    background: var(--accent);
+    color: #ffffff;
+    border: 1px solid var(--accent);
+}
+
+.btn_primary:hover{
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+    transform: translateY(-1px);
+}
+
+.btn_secondary{
+    background: #ffffff;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.btn_secondary:hover{
+    color: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-1px);
+}
+
+/* GitHub icon inside buttons (replaces the repeated #GitHub_Icon id) */
+.github_icon{
+    width: 20px;
+    height: 20px;
     object-fit: contain;
 }
 
-#internetoo{
-    width: 10%;
-    max-width: 10%;
-    border-radius: 70%;
-    float: left;
-    display: inline;
+/* ---------- Main layout & cards ---------- */
+main{
+    width: min(960px, 92%);
+    margin: 0 auto;
+    padding-bottom: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
 }
 
+/* CSS section for white boxes used on Portfolio.html and Projects.html */
+.main_box{
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px clamp(20px, 4vw, 40px);
+    box-shadow: var(--shadow);
+}
+
+.section_title{
+    margin: 0 0 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.main_box p{
+    margin: 0 0 14px;
+    color: var(--muted);
+}
+
+.main_box p a{
+    color: var(--accent);
+    font-weight: 500;
+}
+
+/* ---------- Skills ---------- */
+.subheading{
+    margin: 24px 0 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+/* Pill-shaped tags for languages / tech */
+.tags{
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 8px;
+    padding: 0;
+}
+
+.tags li{
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.tech_row{
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 8px 16px;
+    align-items: start;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border);
+}
+
+.tech_row:last-child{
+    border-bottom: none;
+}
+
+.tech_label{
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+    padding-top: 4px;
+}
+
+/* ---------- Timeline entries (education / experience) ---------- */
+.entry{
+    position: relative;
+    padding-left: 24px;
+    margin-bottom: 28px;
+    border-left: 2px solid var(--border);
+}
+
+.entry:last-child{
+    margin-bottom: 0;
+}
+
+.entry::before{
+    content: "";
+    position: absolute;
+    left: -7px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.entry_header{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 16px;
+    margin-bottom: 6px;
+}
+
+.entry_title{
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.entry_subtitle{
+    margin: 2px 0 0;
+    font-weight: 500;
+    color: var(--text);
+}
+
+.entry_date{
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.entry_meta{
+    display: inline-block;
+    margin: 0 0 10px;
+    padding: 2px 10px;
+    border-radius: 6px;
+    background: var(--bg);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+/* Accomplishments list */
+.accomplishments{
+    margin: 0;
+    padding-left: 20px;
+    color: var(--muted);
+}
+
+/* ---------- Projects page ---------- */
+.project_card{
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.project_card:hover{
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+}
+
+.project_title{
+    margin: 0 0 16px;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.project_image{
+    display: block;
+    width: 100%;
+    margin: 0 0 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+.project_links{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/* ---------- Footer ---------- */
+footer{
+    padding: 24px 20px 40px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+/* ---------- Legacy rules ----------
+   Not used by Portfolio.html or Projects.html. Kept in case
+   another page on the site still uses them. */
 #testo1{
     display: block;
     margin-left: auto;
     margin-right: auto;
-    width: 120%;
+    width: 70%;
 }
 
-#frames{
-    display: inline-block;
+#internetoo{
+    max-width: 3em;
+    float:left;
+    border-radius: 70%;;
+    object-fit: contain;
 }
 
-/* LinkedIn Icon Image */
 #LinkedIN_Logo{
     width: 10%;
     height: 10%;
@@ -123,30 +409,49 @@ h3{
     display: auto;
 }
 
+.dev_contain{
+  display: inline-flex;
+}
 
+.person_container{
+  display: inline-block;
+  text-align: center;
+  justify-content: center;
+}
+
+/* ---------- Motion preference ---------- */
+@media (prefers-reduced-motion: reduce){
+    .btn,
+    .project_card{
+        transition: none;
+    }
+    .btn:hover,
+    .project_card:hover{
+        transform: none;
+    }
+}
 
 /* This section of CSS is designated for phone screen viewing */
-@media screen and (max-width:600px){
-    #logo{
-        width: 100%;
-    }
-    #GitHub_Icon{
-        width: 12%;
-    }
-    #internetoo{
-        width:9%;
-    }
-    .main_box{
-        width: 65%;
-        height:auto;
-    }
-    #internetoo{
-        max-width: 12%;
-        width:12%
-    }
-
+@media screen and (max-width:850px){
+    /* Unchanged navbar rule */
     .navbar a{
         padding: 8%;
     }
 
+    .hero{
+        padding: 40px 16px 28px;
+    }
+    #box1{
+        width: 140px;
+        height: 140px;
+    }
+    main{
+        width: 94%;
+    }
+    .tech_row{
+        grid-template-columns: 1fr;
+    }
+    .tech_label{
+        padding-top: 0;
+    }
 }
